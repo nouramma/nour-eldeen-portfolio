@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070606;
+  --surface: #110f0e;
+  --surface-elevated: #171412;
+  --accent: #ff4d00;
+  --accent-bright: #ff6a1a;
+  --accent-red: #d92b04;
+  --text: #f5f5f5;
+  --muted: #8f8985;
+  --border: rgba(255, 255, 255, 0.1);
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    scroll-behavior: auto;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+    min-height: 100vh;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  @media (pointer: fine) {
+    html.custom-cursor-active,
+    html.custom-cursor-active * {
+      cursor: none !important;
+    }
+  }
+}
+
+.font-display {
+  font-family: 'Anton', Impact, sans-serif;
+  letter-spacing: 0.005em;
+  text-transform: uppercase;
+}
+
+.font-editorial {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+}
+
+.font-mono-label {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+/* Hollow orange-stroked display year / wordmark */
+.text-stroke-orange {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 77, 0, 0.85);
+}
+
+.text-stroke-white-dim {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.22);
+}
+
+/* Smooth glowing gradient text for preloader and footer */
+.text-fire-gradient {
+  background: linear-gradient(180deg, #ffffff 10%, #ffc44d 62%, #ff4d00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-footer-fire {
+  background: linear-gradient(180deg, #ffffff 34%, #ff9345 68%, #ff3c00 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 3D flip helpers */
+.perspective-1400 {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Ambient orange film glow */
+.hero-radial-glow {
+  background: radial-gradient(
+    ellipse 52% 46% at 50% 62%,
+    rgba(255, 77, 0, 0.36) 0%,
+    rgba(217, 43, 4, 0.18) 38%,
+    rgba(7, 6, 6, 0) 74%
+  );
+}
+
+.footer-radial-glow {
+  background: radial-gradient(
+    ellipse 72% 65% at 50% 100%,
+    rgba(255, 68, 0, 0.52) 0%,
+    rgba(200, 32, 0, 0.24) 44%,
+    rgba(7, 6, 6, 0) 78%
+  );
+}
+
+/* Rotating stamp badge */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+/* Wireframe blueprint packet sweeps */
+@keyframes packet-slide {
+  0% {
+    transform: translateX(-110%);
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(360%);
+    opacity: 0;
+  }
+}
+
+.animate-packet {
+  animation: packet-slide 1.9s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes packet-slide-alt {
+  0% {
+    transform: translateX(-120%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  80% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateX(420%);
+    opacity: 0;
+  }
+}
+
+.animate-packet-alt {
+  animation: packet-slide-alt 2.35s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+/* Subtle pulsing status dot */
+@keyframes pulse-glow {
+  0%, 100% {
+    opacity: 0.7;
+    transform: scale(1);
+    box-shadow: 0 0 8px rgba(255, 77, 0, 0.65);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.22);
+    box-shadow: 0 0 18px rgba(255, 77, 0, 0.95);
+  }
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2.2s ease-in-out infinite;
+}
+
+/* Custom scrollbar hidden for sleek Lenis feel */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #070606;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 77, 0, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 77, 0, 0.65);
+}
+
+/* Subtle noise grain overlay */
+.grain-overlay {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+}
