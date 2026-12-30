@@ -601,7 +601,20 @@ export default function Experience() {
                         isCompiled ? 'opacity-100' : 'opacity-0'
                       }`}
                     >
-                      {item.url && (
+                      {item.certImage && (
+                        <div className="flex items-center gap-2">
+                          <img
+                            src={item.certImage}
+                            alt={item.title}
+                            className="h-10 w-14 rounded-md border border-[#ff4d00]/45 object-cover shadow-[0_4px_14px_rgba(0,0,0,0.55)]"
+                          />
+                          <span className="font-mono-label inline-flex items-center gap-1 rounded-full border border-[#ff4d00]/45 bg-[#ff4d00]/18 px-2 py-0.5 text-[9px] font-medium text-[#ffd6c2] sm:px-2.5 sm:py-1 sm:text-[9.5px]">
+                            <Maximize2 className="h-2.5 w-2.5" />
+                            {item.linkLabel || 'View Certificate'}
+                          </span>
+                        </div>
+                      )}
+                      {!item.certImage && item.url && (
                         <span className="font-mono-label inline-flex items-center gap-1 rounded-full border border-[#ff4d00]/35 bg-[#ff4d00]/12 px-2 py-0.5 text-[9px] font-medium text-[#ffb085] sm:px-2.5 sm:py-1 sm:text-[9.5px]">
                           {item.linkLabel || 'Verify'}
                           <ArrowUpRight className="h-2.5 w-2.5" />
@@ -633,7 +646,25 @@ export default function Experience() {
                       itemRefs.current[globalIdx] = el;
                     }}
                   >
-                    {item.url ? (
+                    {item.certImage ? (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setLightboxPhoto({
+                            src: item.certImage!,
+                            title: item.title,
+                            subtitle: item.org,
+                          })
+                        }
+                        className={`relative flex min-h-[82px] w-full items-center justify-between gap-4 overflow-hidden rounded-xl border px-5 py-4 text-left transition-all duration-300 ${
+                          isActive
+                            ? 'border-[#ff4d00]/55 bg-[#150f0d] shadow-[0_0_24px_rgba(255,77,0,0.14)]'
+                            : 'border-white/10 bg-[#0f0d0c] hover:border-[#ff4d00]/50'
+                        }`}
+                      >
+                        {rowContent}
+                      </button>
+                    ) : item.url ? (
                       <a
                         href={item.url}
                         target="_blank"

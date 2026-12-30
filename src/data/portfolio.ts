@@ -197,6 +197,7 @@ export interface BeyondItem {
   org: string;
   year: string;
   url?: string;
+  certImage?: string;
   linkLabel?: string;
 }
 
@@ -263,6 +264,24 @@ export const BEYOND_ITEMS: BeyondItem[] = [
   {
     index: '05',
     category: 'Certificate',
+    title: 'Advanced Bug Bounty Secrets: Web Hacking & Penetration Testing (49 hrs)',
+    org: 'Red Nexus · Udemy (eWPT & eWPTX Curricula) · Dec 2026',
+    year: '2026',
+    certImage: '/images/certs/bug-bounty-rednexus.jpg',
+    linkLabel: 'View Certificate',
+  },
+  {
+    index: '06',
+    category: 'Certificate',
+    title: 'VMware vSphere 8: Install, Configure, Manage (ICM — 90 hrs)',
+    org: 'National Telecommunication Institute (NTI) · ESXi & vCenter · 2026',
+    year: '2026',
+    certImage: '/images/certs/vmware-nti.jpg',
+    linkLabel: 'View Certificate',
+  },
+  {
+    index: '07',
+    category: 'Certificate',
     title: 'Cyber Security: GRC Part 1 — Governance',
     org: 'Macquarie University · Mar 2026',
     year: '2026',
@@ -270,7 +289,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '06',
+    index: '08',
     category: 'Certificate',
     title: 'Certified Network Security Practitioner (CNSP) with Merit',
     org: 'The SecOps Group · Cert ID 10987201 · Feb 2026',
@@ -279,14 +298,14 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '07',
+    index: '09',
     category: 'Certificate',
     title: 'Advent of Cyber 2025',
     org: 'TryHackMe · Jan 2026',
     year: '2026',
   },
   {
-    index: '08',
+    index: '10',
     category: 'Certificate',
     title: 'AWS Academy Graduate — Cloud Foundations',
     org: 'Amazon Web Services · Dec 2025',
@@ -295,7 +314,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Verify Badge',
   },
   {
-    index: '09',
+    index: '11',
     category: 'Certificate',
     title: 'Ethical Hacking Essentials (EHE)',
     org: 'EC-Council · Dec 2025',
@@ -304,14 +323,14 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '10',
+    index: '12',
     category: 'Certificate',
     title: 'Cyber Security 101',
     org: 'TryHackMe · Dec 2025',
     year: '2025',
   },
   {
-    index: '11',
+    index: '13',
     category: 'Certificate',
     title: 'DEPI: Vulnerability Analyst & Penetration Tester',
     org: 'Ministry of Communications, Egypt · Jun–Dec 2025',
@@ -320,7 +339,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '12',
+    index: '14',
     category: 'Certificate',
     title: 'Cyber Security Penetration Testing Diploma (150 hrs)',
     org: 'INSTANT Software Solutions · Jan 2025',
@@ -329,7 +348,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '13',
+    index: '15',
     category: 'Certificate',
     title: 'CCNAv7: Introduction to Networks',
     org: 'Cisco Networking Academy · Nov 2024',
@@ -338,7 +357,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Verify Badge',
   },
   {
-    index: '14',
+    index: '16',
     category: 'Certificate',
     title: 'DEPI: Cisco Network Administrator',
     org: 'Ministry of Communications, Egypt · Apr–Oct 2024',
@@ -347,7 +366,7 @@ export const BEYOND_ITEMS: BeyondItem[] = [
     linkLabel: 'Certificate',
   },
   {
-    index: '15',
+    index: '17',
     category: 'Award',
     title: 'Volunteer — Third Artificial Intelligence Olympiad',
     org: 'Al Alamein International University · Mar 2024',
