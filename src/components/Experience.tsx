@@ -206,11 +206,11 @@ export default function Experience() {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative w-full bg-[#070606] px-6 py-28 md:px-12 lg:px-20"
+      className="relative w-full bg-[#070606] px-4 py-20 sm:px-6 sm:py-24 md:px-12 lg:px-20 lg:py-28"
     >
       <div className="mx-auto w-full max-w-[1360px]">
         {/* ================= PROMINENT MINISTER OF COMMUNICATIONS HONOR SPOTLIGHT ================= */}
-        <div className="relative mb-20 overflow-hidden rounded-[28px] border border-[#ff6a1a]/45 bg-[#100b09] p-6 shadow-[0_30px_100px_rgba(255,68,0,0.16)] sm:p-8 lg:p-10">
+        <div className="relative mb-14 overflow-hidden rounded-2xl border border-[#ff6a1a]/45 bg-[#100b09] p-4 shadow-[0_30px_100px_rgba(255,68,0,0.16)] sm:mb-20 sm:rounded-[28px] sm:p-8 lg:p-10">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[80%] -translate-x-1/2 rounded-full opacity-55"
@@ -369,7 +369,7 @@ export default function Experience() {
                   ref={(el) => {
                     itemRefs.current[idx] = el;
                   }}
-                  className={`relative min-h-[215px] overflow-hidden rounded-2xl border p-7 transition-all duration-500 ${
+                  className={`relative min-h-[215px] overflow-hidden rounded-2xl border p-5 transition-all duration-500 sm:p-7 ${
                     isActive
                       ? 'border-[#ff4d00]/45 bg-[#120e0d] shadow-[0_0_45px_rgba(255,77,0,0.12)]'
                       : 'border-white/10 bg-[#100e0d]'
@@ -421,9 +421,15 @@ export default function Experience() {
                     <h3 className="font-display text-[clamp(1.6rem,2.6vw,2.35rem)] leading-[1.02] text-white">
                       {item.title}
                     </h3>
-                    <p className="mb-5 mt-1 text-[13px] font-medium text-[#ff6a1a]">
-                      {item.org}
-                    </p>
+                    <div className="mb-5 mt-1 flex flex-wrap items-center gap-2">
+                      <p className="text-[13px] font-medium text-[#ff6a1a]">{item.org}</p>
+                      {idx === 2 && (
+                        <span className="font-mono-label inline-flex items-center gap-1 rounded-full border border-amber-400/45 bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-semibold text-amber-300">
+                          <Trophy className="h-3 w-3" />
+                          4th Place · ITI Java Competition
+                        </span>
+                      )}
+                    </div>
 
                     <ul className="mb-5 space-y-2 text-[13.5px] leading-relaxed text-[#c9c3be]">
                       {item.bullets.map((b) => (
@@ -591,18 +597,18 @@ export default function Experience() {
                     </div>
 
                     <div
-                      className={`relative z-10 flex shrink-0 items-center gap-3 transition-all duration-300 ${
+                      className={`relative z-10 flex shrink-0 flex-col items-end gap-1.5 transition-all duration-300 sm:flex-row sm:items-center sm:gap-3 ${
                         isCompiled ? 'opacity-100' : 'opacity-0'
                       }`}
                     >
                       {item.url && (
-                        <span className="font-mono-label hidden items-center gap-1 rounded-full border border-[#ff4d00]/35 bg-[#ff4d00]/12 px-2.5 py-1 text-[9.5px] font-medium text-[#ffb085] sm:inline-flex">
+                        <span className="font-mono-label inline-flex items-center gap-1 rounded-full border border-[#ff4d00]/35 bg-[#ff4d00]/12 px-2 py-0.5 text-[9px] font-medium text-[#ffb085] sm:px-2.5 sm:py-1 sm:text-[9.5px]">
                           {item.linkLabel || 'Verify'}
                           <ArrowUpRight className="h-2.5 w-2.5" />
                         </span>
                       )}
                       <span
-                        className={`font-display text-[1.6rem] tabular-nums transition-colors duration-300 ${
+                        className={`font-display text-[1.35rem] tabular-nums transition-colors duration-300 sm:text-[1.6rem] ${
                           isActive ? 'text-[#ff4d00]' : 'text-white/28'
                         }`}
                       >
@@ -778,16 +784,16 @@ export default function Experience() {
             type="button"
             onClick={() => setActiveVideo(null)}
             aria-label={activeVideo.pocType === 'screenshot' ? 'Close Screenshot PoC' : 'Close Video PoC'}
-            className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/10 text-white transition-colors hover:bg-[#ff4d00]"
+            className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-black/70 text-white transition-colors hover:bg-[#ff4d00] sm:right-5 sm:top-5 sm:h-11 sm:w-11"
           >
             <X className="h-5 w-5" />
           </button>
 
           <div
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-[980px] overflow-hidden rounded-2xl border border-[#ff6a1a]/45 bg-[#0c0a09] shadow-[0_30px_100px_rgba(0,0,0,0.95)]"
+            className="mt-8 w-full max-w-[980px] overflow-hidden rounded-2xl border border-[#ff6a1a]/45 bg-[#0c0a09] shadow-[0_30px_100px_rgba(0,0,0,0.95)] sm:mt-0"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 px-5 py-3.5">
+            <div className="flex flex-col items-start justify-between gap-2.5 border-b border-white/10 px-4 py-3 sm:flex-row sm:items-center sm:px-5 sm:py-3.5">
               <div>
                 <p className="font-mono-label text-[10px] uppercase tracking-[0.16em] text-[#ff6a1a]">
                   {activeVideo.program} · {activeVideo.platform} · Reward {activeVideo.reward}

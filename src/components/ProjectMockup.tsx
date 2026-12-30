@@ -126,37 +126,37 @@ function LaptopFrame({ children }: { children: React.ReactNode }) {
 function ReconMockup() {
   return (
     <LaptopFrame>
-      <div className="flex h-full flex-col bg-[#08090d] p-4 font-mono-label text-white">
-        <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="flex items-center gap-2 text-[10px] font-semibold text-[#ff6a1a]">
-            <Terminal className="h-3.5 w-3.5" />
-            RECON v3.2 · 15-PHASE PIPELINE
+      <div className="flex h-full flex-col bg-[#08090d] p-2.5 font-mono-label text-white sm:p-4">
+        <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5 sm:mb-3 sm:pb-2">
+          <span className="flex items-center gap-1.5 text-[8px] font-semibold text-[#ff6a1a] sm:gap-2 sm:text-[10px]">
+            <Terminal className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            RECON v3.2 · 15-PHASE
           </span>
-          <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[8px] text-emerald-400">
-            30+ Tools Ready
+          <span className="rounded-full bg-emerald-500/15 px-1.5 py-0.5 text-[6.5px] text-emerald-400 sm:px-2 sm:text-[8px]">
+            30+ Tools
           </span>
         </div>
-        <div className="grid flex-1 grid-cols-[1.2fr_0.8fr] gap-3">
-          <div className="space-y-1.5 rounded-lg border border-white/10 bg-[#0d1017] p-3 text-[8.5px] leading-relaxed">
-            <p className="text-emerald-400">$ ./recon.sh --target target.com --full</p>
-            <p className="text-slate-400">[01/15] subfinder + amass → <span className="text-white">418 subdomains</span></p>
-            <p className="text-slate-400">[04/15] httpx probing → <span className="text-cyan-400">126 live hosts</span></p>
-            <p className="text-slate-400">[08/15] nuclei + dalfox → <span className="text-amber-300">9 anomalies</span></p>
-            <p className="text-slate-400">[12/15] chain correlation → <span className="text-[#ff6a1a]">2 HIGH paths</span></p>
-            <p className="text-slate-400">[15/15] export → <span className="text-white">report.html · burp.xml</span></p>
-            <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+        <div className="grid flex-1 grid-cols-[1.25fr_0.75fr] gap-2 sm:gap-3">
+          <div className="space-y-1 overflow-hidden rounded-lg border border-white/10 bg-[#0d1017] p-2 text-[6.5px] leading-snug sm:space-y-1.5 sm:p-3 sm:text-[8.5px] sm:leading-relaxed">
+            <p className="truncate text-emerald-400">$ ./recon.sh --target target.com</p>
+            <p className="truncate text-slate-400">[01/15] subfinder → <span className="text-white">418 subs</span></p>
+            <p className="truncate text-slate-400">[04/15] httpx → <span className="text-cyan-400">126 live</span></p>
+            <p className="truncate text-slate-400">[08/15] nuclei → <span className="text-amber-300">9 hits</span></p>
+            <p className="truncate text-slate-400">[12/15] chains → <span className="text-[#ff6a1a]">2 HIGH</span></p>
+            <p className="truncate text-slate-400">[15/15] export → <span className="text-white">html · xml</span></p>
+            <div className="mt-1 h-1 w-full overflow-hidden rounded-full bg-white/10 sm:mt-2 sm:h-1.5">
               <div className="h-full w-full rounded-full bg-gradient-to-r from-[#ff4d00] via-amber-400 to-emerald-400" />
             </div>
           </div>
-          <div className="flex flex-col justify-between gap-2">
+          <div className="flex flex-col justify-between gap-1.5 sm:gap-2">
             {[
-              { label: 'Valid Findings', val: '7+', col: 'text-[#ff6a1a]' },
-              { label: 'Report Formats', val: '7', col: 'text-cyan-400' },
-              { label: 'Export Target', val: 'Burp XML', col: 'text-emerald-400' },
+              { label: 'Findings', val: '7+', col: 'text-[#ff6a1a]' },
+              { label: 'Formats', val: '7', col: 'text-cyan-400' },
+              { label: 'Export', val: 'Burp XML', col: 'text-emerald-400' },
             ].map((k) => (
-              <div key={k.label} className="rounded-lg border border-white/10 bg-[#0d1017] p-2.5">
-                <p className="text-[7.5px] text-slate-400">{k.label}</p>
-                <p className={`font-display text-[17px] tracking-wide ${k.col}`}>{k.val}</p>
+              <div key={k.label} className="rounded-lg border border-white/10 bg-[#0d1017] p-1.5 sm:p-2.5">
+                <p className="text-[6px] text-slate-400 sm:text-[7.5px]">{k.label}</p>
+                <p className={`font-display text-[11px] leading-tight tracking-wide sm:text-[17px] ${k.col}`}>{k.val}</p>
               </div>
             ))}
           </div>
@@ -169,41 +169,41 @@ function ReconMockup() {
 function CloudAiMockup() {
   return (
     <LaptopFrame>
-      <div className="flex h-full flex-col bg-[#0a0c10] p-4 text-white">
-        <div className="mb-3 flex items-center justify-between border-b border-white/10 pb-2">
-          <span className="flex items-center gap-2 text-[10px] font-bold text-amber-400">
-            <ShieldCheck className="h-3.5 w-3.5" />
-            AWS SECURE AI ARCHITECTURE
+      <div className="flex h-full flex-col bg-[#0a0c10] p-2.5 text-white sm:p-4">
+        <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5 sm:mb-3 sm:pb-2">
+          <span className="flex items-center gap-1.5 text-[8px] font-bold text-amber-400 sm:gap-2 sm:text-[10px]">
+            <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
+            AWS SECURE AI ARCH
           </span>
-          <span className="rounded bg-amber-500/15 px-2 py-0.5 text-[7.5px] font-semibold text-amber-300">
-            KMS · WAF · VPC Flow Logs
+          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[6px] font-semibold text-amber-300 sm:px-2 sm:text-[7.5px]">
+            KMS · WAF · VPC
           </span>
         </div>
-        <div className="grid grid-cols-4 gap-2 text-center text-[8px]">
-          {['IAM Least-Priv', 'VPC Isolated', 'AWS WAF', 'ELB + Auto'].map((box) => (
-            <div key={box} className="rounded-lg border border-amber-500/25 bg-[#12161f] px-2 py-2 font-semibold text-amber-200">
+        <div className="grid grid-cols-4 gap-1.5 text-center text-[6px] sm:gap-2 sm:text-[8px]">
+          {['IAM', 'VPC', 'WAF', 'ELB'].map((box) => (
+            <div key={box} className="rounded-md border border-amber-500/25 bg-[#12161f] px-1 py-1.5 font-semibold text-amber-200 sm:rounded-lg sm:px-2 sm:py-2">
               {box}
             </div>
           ))}
         </div>
-        <div className="my-2.5 rounded-lg border border-[#ff4d00]/40 bg-[#ff4d00]/10 py-1.5 text-center font-mono-label text-[9px] font-semibold text-[#ffb38a]">
-          Apache Kafka Event Bus · Async Microservices
+        <div className="my-1.5 rounded-md border border-[#ff4d00]/40 bg-[#ff4d00]/10 py-1 text-center font-mono-label text-[6.5px] font-semibold text-[#ffb38a] sm:my-2.5 sm:rounded-lg sm:py-1.5 sm:text-[9px]">
+          Apache Kafka · 5 AI Microservices
         </div>
-        <div className="grid flex-1 grid-cols-5 gap-1.5">
-          {['TTS', 'STT', 'AI Chat', 'Doc Reader', 'Quiz Gen'].map((svc) => (
+        <div className="grid flex-1 grid-cols-5 gap-1 sm:gap-1.5">
+          {['TTS', 'STT', 'Chat', 'Docs', 'Quiz'].map((svc) => (
             <div
               key={svc}
-              className="flex flex-col items-center justify-center rounded-lg border border-white/10 bg-[#12161f] p-2 text-center"
+              className="flex flex-col items-center justify-center rounded-md border border-white/10 bg-[#12161f] p-1 text-center sm:rounded-lg sm:p-2"
             >
-              <span className="mb-1.5 h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-              <span className="text-[8px] font-semibold text-white">{svc}</span>
-              <span className="text-[6.5px] text-slate-400">Docker</span>
+              <span className="mb-1 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] sm:mb-1.5 sm:h-2 sm:w-2" />
+              <span className="text-[6.5px] font-semibold text-white sm:text-[8px]">{svc}</span>
+              <span className="hidden text-[6.5px] text-slate-400 sm:block">Docker</span>
             </div>
           ))}
         </div>
-        <div className="mt-2.5 flex items-center justify-between font-mono-label text-[7.5px] text-slate-400">
-          <span>RDS · S3 · Lambda · EC2</span>
-          <span className="text-emerald-400">Automated Vuln Scan: Passed</span>
+        <div className="mt-1.5 flex items-center justify-between font-mono-label text-[6px] text-slate-400 sm:mt-2.5 sm:text-[7.5px]">
+          <span>RDS · S3 · Lambda</span>
+          <span className="text-emerald-400">Vuln Scan: Passed</span>
         </div>
       </div>
     </LaptopFrame>
@@ -213,45 +213,45 @@ function CloudAiMockup() {
 function HomfyMockup() {
   return (
     <LaptopFrame>
-      <div className="flex h-full flex-col bg-[#f8fafc] p-4 text-slate-900">
-        <div className="mb-3 flex items-center justify-between border-b border-slate-200 pb-2">
-          <span className="text-[11px] font-extrabold text-blue-700">
-            HOMFY <span className="font-normal text-slate-400">· Student Housing</span>
+      <div className="flex h-full flex-col bg-[#f8fafc] p-2.5 text-slate-900 sm:p-4">
+        <div className="mb-2 flex items-center justify-between border-b border-slate-200 pb-1.5 sm:mb-3 sm:pb-2">
+          <span className="text-[9px] font-extrabold text-blue-700 sm:text-[11px]">
+            HOMFY <span className="hidden font-normal text-slate-400 sm:inline">· Student Housing</span>
           </span>
-          <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[7px] font-semibold text-emerald-700">
-              <Lock className="h-2.5 w-2.5" /> Helmet · JWT · Zod
+          <div className="flex items-center gap-1 sm:gap-1.5">
+            <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 px-1.5 py-0.5 text-[5.5px] font-semibold text-emerald-700 sm:gap-1 sm:px-2 sm:text-[7px]">
+              <Lock className="h-2 w-2 sm:h-2.5 sm:w-2.5" /> JWT · Zod
             </span>
-            <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[7px] font-semibold text-white">
-              EN / عربي
+            <span className="rounded-full bg-blue-600 px-1.5 py-0.5 text-[5.5px] font-semibold text-white sm:px-2 sm:text-[7px]">
+              EN/ع
             </span>
           </div>
         </div>
-        <div className="grid grid-cols-3 gap-2">
+        <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
           {[
-            ['Verified Homes', '240+', 'text-blue-600'],
-            ['Active Chats', '84', 'text-emerald-600'],
-            ['Visit Requests', '39', 'text-indigo-600'],
+            ['Verified', '240+', 'text-blue-600'],
+            ['Chats', '84', 'text-emerald-600'],
+            ['Visits', '39', 'text-indigo-600'],
           ].map(([l, v, c]) => (
-            <div key={l} className="rounded-lg border border-slate-200 bg-white p-2">
-              <p className="text-[6.5px] text-slate-500">{l}</p>
-              <p className={`text-[12px] font-bold ${c}`}>{v}</p>
+            <div key={l} className="rounded-md border border-slate-200 bg-white p-1.5 sm:rounded-lg sm:p-2">
+              <p className="text-[5.5px] text-slate-500 sm:text-[6.5px]">{l}</p>
+              <p className={`text-[10px] font-bold sm:text-[12px] ${c}`}>{v}</p>
             </div>
           ))}
         </div>
-        <div className="mt-3 grid flex-1 grid-cols-2 gap-2">
+        <div className="mt-2 grid flex-1 grid-cols-2 gap-1.5 sm:mt-3 sm:gap-2">
           {[
-            ['New Alamein Studio', '2 Rooms · Near AIU', 'Verified'],
-            ['Smouha Shared Apt', '3 Beds · Wi-Fi', 'Instant Chat'],
-            ['Miami Sea-View Flat', 'Furnished · Safe', 'Owner Checked'],
-            ['RBAC Guard Layer', 'bcrypt + Rate Limit', 'Active'],
+            ['New Alamein Studio', 'Near AIU', 'Verified'],
+            ['Smouha Shared Apt', '3 Beds · Wi-Fi', 'Chat'],
+            ['Miami Flat', 'Furnished', 'Checked'],
+            ['RBAC Guard', 'Helmet · Rate Limit', 'Active'],
           ].map(([title, sub, badge]) => (
-            <div key={title} className="flex flex-col justify-between rounded-lg border border-slate-200 bg-white p-2.5">
+            <div key={title} className="flex flex-col justify-between rounded-md border border-slate-200 bg-white p-1.5 sm:rounded-lg sm:p-2.5">
               <div>
-                <p className="text-[8.5px] font-bold text-slate-800">{title}</p>
-                <p className="text-[7px] text-slate-500">{sub}</p>
+                <p className="truncate text-[6.5px] font-bold text-slate-800 sm:text-[8.5px]">{title}</p>
+                <p className="truncate text-[5.5px] text-slate-500 sm:text-[7px]">{sub}</p>
               </div>
-              <span className="mt-2 self-start rounded bg-blue-50 px-1.5 py-0.5 text-[6.5px] font-semibold text-blue-700">
+              <span className="mt-1 self-start rounded bg-blue-50 px-1 py-0.5 text-[5.5px] font-semibold text-blue-700 sm:mt-2 sm:px-1.5 sm:text-[6.5px]">
                 {badge}
               </span>
             </div>

@@ -70,7 +70,7 @@ export default function Contact({ selectedNeed, onChangeNeed }: ContactProps) {
   return (
     <section
       id="contact"
-      className="relative w-full overflow-hidden bg-[#070606] px-6 py-28 md:px-12 lg:px-20"
+      className="relative w-full overflow-hidden bg-[#070606] px-4 py-20 sm:px-6 sm:py-28 md:px-12 lg:px-20"
     >
       {/* Subtle fiery ambient glow */}
       <div
@@ -239,10 +239,10 @@ export default function Contact({ selectedNeed, onChangeNeed }: ContactProps) {
           {/* Right Column: Form Card with Reactive Peeking Portrait */}
           <div className="relative mt-24 lg:mt-16">
             {/* Peeking Portrait resting above top-right border */}
-            <div className="pointer-events-none absolute -top-[142px] right-8 z-20 flex h-[150px] w-[150px] items-end justify-center sm:right-12">
+            <div className="pointer-events-none absolute -top-[116px] right-4 z-20 flex h-[124px] w-[124px] items-end justify-center sm:-top-[142px] sm:right-12 sm:h-[150px] sm:w-[150px]">
               {/* Contextual white speech bubble when focused */}
               <div
-                className={`absolute -left-36 top-6 whitespace-nowrap rounded-full bg-white px-3.5 py-1.5 text-[11.5px] font-semibold text-[#111] shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-all duration-300 ${
+                className={`absolute -left-32 top-5 whitespace-nowrap rounded-full bg-white px-3 py-1 text-[10.5px] font-semibold text-[#111] shadow-[0_10px_30px_rgba(0,0,0,0.45)] transition-all duration-300 sm:-left-36 sm:top-6 sm:px-3.5 sm:py-1.5 sm:text-[11.5px] ${
                   focusedField
                     ? 'translate-x-0 scale-100 opacity-100'
                     : 'translate-x-3 scale-90 opacity-0'

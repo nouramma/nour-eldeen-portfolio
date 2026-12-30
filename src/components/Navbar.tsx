@@ -45,13 +45,13 @@ export default function Navbar({ loaded, onNavigate }: NavbarProps) {
 
   return (
     <header
-      className={`pointer-events-none fixed left-0 right-0 top-5 z-[120] flex items-center justify-center px-4 transition-all duration-700 ease-out ${
+      className={`pointer-events-none fixed left-0 right-0 top-4 z-[120] flex items-center justify-center px-3 transition-all duration-700 ease-out sm:top-5 sm:px-4 ${
         loaded ? 'translate-y-0 opacity-100' : '-translate-y-6 opacity-0'
       }`}
     >
       <nav
         aria-label="Primary navigation"
-        className="pointer-events-auto flex items-center gap-1 rounded-full border border-white/10 bg-[#12100f]/78 px-2 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.45)] backdrop-blur-md"
+        className="pointer-events-auto flex max-w-full items-center gap-0.5 rounded-full border border-white/10 bg-[#12100f]/82 px-1.5 py-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.5)] backdrop-blur-md sm:gap-1 sm:px-2"
       >
         {NAV_LINKS.map((link) => {
           const isActive = active === link.id;
@@ -60,7 +60,7 @@ export default function Navbar({ loaded, onNavigate }: NavbarProps) {
               key={link.id}
               type="button"
               onClick={() => onNavigate(link.id)}
-              className={`rounded-full px-3.5 py-1.5 text-[12px] font-medium tracking-[0.01em] transition-all duration-200 ${
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 text-[11px] font-medium tracking-[0.01em] transition-all duration-200 sm:px-3.5 sm:text-[12px] ${
                 isActive
                   ? 'bg-white/12 text-white'
                   : 'text-[#a8a19c] hover:bg-white/5 hover:text-white'
@@ -72,12 +72,12 @@ export default function Navbar({ loaded, onNavigate }: NavbarProps) {
         })}
       </nav>
 
-      {/* Subtle top-right orange action indicator matching the video */}
+      {/* Top-right orange action indicator (hidden on small phones so it never collides with navbar) */}
       <button
         type="button"
         onClick={() => onNavigate('contact')}
         aria-label="Jump to contact"
-        className="pointer-events-auto fixed right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full bg-[#ff4d00] text-white shadow-[0_0_24px_rgba(255,77,0,0.65)] transition-transform duration-200 hover:scale-110"
+        className="pointer-events-auto fixed right-5 top-5 hidden h-9 w-9 items-center justify-center rounded-full bg-[#ff4d00] text-white shadow-[0_0_24px_rgba(255,77,0,0.65)] transition-transform duration-200 hover:scale-110 md:flex"
       >
         <ArrowUpRight className="h-4 w-4" strokeWidth={2.5} />
       </button>

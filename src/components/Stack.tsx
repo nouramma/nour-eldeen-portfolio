@@ -116,14 +116,18 @@ export default function Stack() {
           if (tool.groupId === groupId) matchingIndices.push(idx);
         });
       }
-      const spacing = stage.clientWidth < 460 ? 72 : 104;
+      const vw = stage.clientWidth;
+      const isTiny = vw < 380;
+      const isMobile = vw < 520;
+      const sphereScale = isTiny ? 0.68 : isMobile ? 0.78 : 1;
+      const spacing = isTiny ? 60 : isMobile ? 66 : vw < 640 ? 78 : 104;
 
       for (let i = 0; i < n; i++) {
         const bp = basePositions[i];
-        // Rotate 3D sphere point
-        const x1 = bp.x * cosY - bp.z * sinY;
-        const z1 = bp.z * cosY + bp.x * sinY;
-        const y2 = bp.y * cosX - z1 * sinX;
+        // Rotate 3D sphere point scaled for viewport
+        const x1 = (bp.x * cosY - bp.z * sinY) * sphereScale;
+        const z1 = (bp.z * cosY + bp.x * sinY) * sphereScale;
+        const y2 = (bp.y * cosX - z1 * sinX) * sphereScale;
         const z2 = z1 * cosX + bp.y * sinX;
 
         const depthScale = (z2 + 340) / 480;
@@ -132,7 +136,7 @@ export default function Stack() {
         let tx = x1;
         let ty = y2;
         let tz = z2;
-        let ts = 0.72 + depthScale * 0.42;
+        let ts = (isMobile ? 0.64 : 0.72) + depthScale * (isMobile ? 0.32 : 0.42);
         let to = depthOpacity;
         let tLabel = 0;
 
@@ -143,7 +147,7 @@ export default function Stack() {
             tx = (matchPos - (total - 1) / 2) * spacing;
             ty = -6;
             tz = 380;
-            ts = stage.clientWidth < 460 ? 1.04 : 1.24;
+            ts = isMobile ? 0.94 : vw < 640 ? 1.06 : 1.24;
             to = 1;
             tLabel = 1;
           } else {
@@ -151,7 +155,7 @@ export default function Stack() {
             ty = y2 * 1.12;
             tz = z2 - 180;
             to = 0.1;
-            ts = 0.58 + depthScale * 0.22;
+            ts = 0.54 + depthScale * 0.2;
             tLabel = 0;
           }
         }
@@ -308,7 +312,7 @@ export default function Stack() {
           <div
             ref={stageRef}
             data-interactive
-            className="relative h-[390px] w-full max-w-[540px] cursor-grab touch-none select-none active:cursor-grabbing sm:h-[440px]"
+            className="relative h-[320px] w-full max-w-[540px] cursor-grab touch-none select-none overflow-visible active:cursor-grabbing sm:h-[440px]"
           >
             {/* Fiery orange ambient orb behind sphere */}
             <div
@@ -338,14 +342,14 @@ export default function Stack() {
                 }}
                 className="pointer-events-none absolute left-1/2 top-1/2 flex flex-col items-center will-change-transform"
               >
-                <div className="flex h-[56px] w-[56px] items-center justify-center rounded-2xl border border-white/80 bg-gradient-to-br from-white to-[#ece9e6] shadow-[0_14px_34px_rgba(0,0,0,0.55),0_0_18px_rgba(255,77,0,0.18)]">
+                <div className="flex h-[46px] w-[46px] items-center justify-center rounded-xl border border-white/80 bg-gradient-to-br from-white to-[#ece9e6] shadow-[0_14px_34px_rgba(0,0,0,0.55),0_0_18px_rgba(255,77,0,0.18)] sm:h-[56px] sm:w-[56px] sm:rounded-2xl">
                   <ToolIcon id={tool.id} />
                 </div>
                 <span
                   ref={(el) => {
                     labelRefs.current[idx] = el;
                   }}
-                  className="font-mono-label mt-2.5 whitespace-nowrap rounded-full border border-white/15 bg-[#120e0d]/92 px-2 py-0.5 text-[9.5px] font-medium tracking-[0.04em] text-white opacity-0 shadow-[0_6px_18px_rgba(0,0,0,0.85)]"
+                  className="font-mono-label mt-2 whitespace-nowrap rounded-full border border-white/15 bg-[#120e0d]/92 px-1.5 py-0.5 text-[8.5px] font-medium tracking-[0.03em] text-white opacity-0 shadow-[0_6px_18px_rgba(0,0,0,0.85)] sm:mt-2.5 sm:px-2 sm:text-[9.5px]"
                 >
                   {tool.name}
                 </span>

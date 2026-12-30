@@ -476,16 +476,21 @@ function HeroPortraitCanvas({ forceNormalSignal, className = '' }: HeroPortraitC
       />
 
       {/* Interactive bottom hint pill */}
-      <div className="hero-pill-anim pointer-events-none absolute bottom-5 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap">
+      <div className="hero-pill-anim pointer-events-none absolute bottom-4 left-1/2 z-30 -translate-x-1/2 whitespace-nowrap sm:bottom-5">
         <span
-          className={`font-mono-label inline-flex items-center gap-2 rounded-full border px-4 py-1.5 text-[10px] tracking-[0.2em] uppercase backdrop-blur-md transition-all duration-300 ${
+          className={`font-mono-label inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[9.5px] tracking-[0.18em] uppercase backdrop-blur-md transition-all duration-300 sm:px-4 sm:text-[10px] sm:tracking-[0.2em] ${
             alterMode
               ? 'border-[#ff4d00]/70 bg-[#ff4d00]/20 text-[#ffd3bd] shadow-[0_0_24px_rgba(255,77,0,0.45)]'
               : 'border-white/15 bg-[#12100f]/78 text-[#d7d2ce]'
           }`}
         >
           <span className="h-1.5 w-1.5 rounded-full bg-[#ff4d00] shadow-[0_0_8px_#ff4d00]" />
-          {alterMode ? 'CLICK TO GO BACK' : 'HOVER OVER ME · CLICK TO SWITCH'}
+          <span className="md:hidden">
+            {alterMode ? 'TAP TO GO BACK' : 'TAP TO SWITCH'}
+          </span>
+          <span className="hidden md:inline">
+            {alterMode ? 'CLICK TO GO BACK' : 'HOVER OVER ME · CLICK TO SWITCH'}
+          </span>
         </span>
       </div>
     </div>
@@ -814,7 +819,7 @@ export default function HeroAboutStage({
       <section
         id="hero"
         ref={stageRef}
-        className="relative flex h-screen w-full flex-col items-center justify-end overflow-hidden bg-[#070606] pt-20 lg:block"
+        className="relative flex min-h-[100svh] w-full flex-col items-center justify-end overflow-hidden bg-[#070606] pt-20 lg:block lg:h-screen"
       >
         {/* Anchor div for native #about semantics */}
         <span id="about" className="pointer-events-none absolute top-0 left-0 h-0 w-0" />
@@ -860,6 +865,12 @@ export default function HeroAboutStage({
                 </span>
               ))}
             </h1>
+            {/* Mobile-only clean role pill below NOUR */}
+            <div className="mt-3 flex justify-center md:hidden">
+              <span className="font-mono-label inline-flex items-center gap-2 rounded-full border border-[#ff4d00]/35 bg-[#120e0d]/85 px-3 py-1 text-[9.5px] uppercase tracking-[0.14em] text-[#ffd3bd]">
+                Cybersecurity · Full-Stack &amp; Bug Hunter
+              </span>
+            </div>
           </div>
 
           {/* Left Callout */}
@@ -999,7 +1010,7 @@ export default function HeroAboutStage({
         {/* Center Shared 3D Flipper Portrait Stage */}
         <div
           ref={portraitWrapRef}
-          className="perspective-1400 relative z-30 mx-auto h-[74vh] w-[min(92vw,520px)] lg:absolute lg:bottom-0 lg:left-1/2 lg:h-[84vh] lg:w-[520px] lg:-translate-x-1/2"
+          className="perspective-1400 relative z-30 mx-auto h-[62svh] w-[min(92vw,520px)] sm:h-[70svh] lg:absolute lg:bottom-0 lg:inset-x-0 lg:mx-auto lg:h-[84vh] lg:w-[520px]"
         >
           <div
             ref={flipperRef}
@@ -1141,7 +1152,7 @@ export default function HeroAboutStage({
           </a>
         </div>
 
-        <div className="relative mx-auto aspect-[3/4] w-full max-w-[360px]">
+        <div className="relative mx-auto aspect-[3/4] w-full max-w-[330px] pb-6">
           <img
             src="/images/about-chair-1.png"
             alt="Nour Eldeen Mohamed leaning on studio chair"
@@ -1158,13 +1169,22 @@ export default function HeroAboutStage({
             }`}
             style={{ filter: 'drop-shadow(0 0 24px rgba(255,72,0,0.44))' }}
           />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute bottom-1 left-1/2 h-10 w-44 -translate-x-1/2 rounded-full border border-[#ff4d00]/60"
+            style={{
+              boxShadow:
+                '0 0 28px 5px rgba(255, 77, 0, 0.35), inset 0 0 18px rgba(255, 77, 0, 0.25)',
+              transform: 'translateX(-50%) rotateX(74deg)',
+            }}
+          />
         </div>
         <button
           type="button"
           onClick={() => setPoseTwo((p) => !p)}
-          className="font-mono-label mx-auto mt-3 block text-[10px] uppercase tracking-[0.2em] text-[#8f8985]"
+          className="font-mono-label mx-auto mt-3 block rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-[10px] uppercase tracking-[0.2em] text-[#cfc8c2] transition-colors hover:border-[#ff4d00]/50 hover:text-white"
         >
-          {poseTwo ? 'back to work' : 'tap to switch pose'}
+          {poseTwo ? 'back to work · tap' : 'tap to switch pose'}
         </button>
       </section>
     </>
