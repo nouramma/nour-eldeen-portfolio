@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Award, Github, Globe, GraduationCap, MapPin, Shield } from 'lucide-react';
+import { ArrowUpRight, Award, Download, Github, Globe, GraduationCap, MapPin, Shield } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -985,6 +985,14 @@ export default function HeroAboutStage({
                 See what I&apos;ve built
               </button>
               <a
+                href={PROFILE.cvUrl}
+                download={PROFILE.cvFileName}
+                className="inline-flex items-center gap-2 rounded-full border border-[#ff4d00]/50 bg-[#ff4d00]/12 px-5 py-3 text-[13px] font-semibold text-white transition-all duration-200 hover:scale-[1.03] hover:border-[#ff4d00] hover:bg-[#ff4d00]"
+              >
+                <Download className="h-3.5 w-3.5" />
+                Download CV
+              </a>
+              <a
                 href={PROFILE.linkedinUrl}
                 target="_blank"
                 rel="noreferrer"
@@ -1141,6 +1149,14 @@ export default function HeroAboutStage({
           >
             See what I&apos;ve built
           </button>
+          <a
+            href={PROFILE.cvUrl}
+            download={PROFILE.cvFileName}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#ff4d00]/50 bg-[#ff4d00]/12 px-4 py-2.5 text-[12.5px] font-semibold text-white transition-colors hover:bg-[#ff4d00]"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Download CV
+          </a>
           <a
             href={PROFILE.linkedinUrl}
             target="_blank"

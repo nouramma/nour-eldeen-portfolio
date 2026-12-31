@@ -5,6 +5,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  Download,
   Github,
   Linkedin,
   Mail,
@@ -204,6 +205,25 @@ export default function Contact({ selectedNeed, onChangeNeed }: ContactProps) {
                   </div>
                 </div>
                 <ArrowUpRight className="h-4 w-4 text-[#8f8985] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#38bdf8]" />
+              </a>
+
+              <a
+                href={PROFILE.cvUrl}
+                download={PROFILE.cvFileName}
+                className="group flex w-full items-center justify-between rounded-2xl border border-[#ff4d00]/30 bg-[#140f0d] p-4 text-left transition-all duration-200 hover:border-[#ff4d00]/70 hover:bg-[#1a120f]"
+              >
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#ff4d00]/20 text-[#ff6a1a]">
+                    <Download className="h-4.5 w-4.5" />
+                  </div>
+                  <div>
+                    <p className="text-[13px] font-semibold text-white">Download CV</p>
+                    <p className="font-mono-label text-[11px] text-[#9f9893]">
+                      {PROFILE.cvFileName}
+                    </p>
+                  </div>
+                </div>
+                <ArrowUpRight className="h-4 w-4 text-[#ff6a1a] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </a>
 
               <div className="grid grid-cols-2 gap-3 pt-1">

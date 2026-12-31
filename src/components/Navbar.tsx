@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Download } from 'lucide-react';
+import { PROFILE } from '../data/portfolio';
 
 interface NavbarProps {
   loaded: boolean;
@@ -70,6 +71,16 @@ export default function Navbar({ loaded, onNavigate }: NavbarProps) {
             </button>
           );
         })}
+        <span aria-hidden="true" className="mx-0.5 h-3.5 w-px bg-white/15" />
+        <a
+          href={PROFILE.cvUrl}
+          download={PROFILE.cvFileName}
+          aria-label="Download CV"
+          className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#ff4d00]/45 bg-[#ff4d00]/15 px-2.5 py-1.5 text-[11px] font-semibold tracking-[0.01em] text-[#ffd3bd] transition-all duration-200 hover:bg-[#ff4d00] hover:text-white sm:px-3.5 sm:text-[12px]"
+        >
+          <Download className="h-3 w-3 shrink-0" />
+          <span>CV</span>
+        </a>
       </nav>
 
       {/* Top-right orange action indicator (hidden on small phones so it never collides with navbar) */}
