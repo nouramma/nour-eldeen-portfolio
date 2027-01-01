@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ArrowUpRight, Github, Sparkles } from 'lucide-react';
+import { ArrowUpRight, Github, Play, Sparkles, X } from 'lucide-react';
 import { PROJECTS } from '../data/portfolio';
 import ProjectMockup from './ProjectMockup';
 
@@ -21,6 +22,16 @@ export default function Work(_props: WorkProps) {
 
   const [activeIdx, setActiveIdx] = useState(0);
   const [fillPct, setFillPct] = useState(0);
+  const [activeVideo, setActiveVideo] = useState<{ title: string; url: string } | null>(null);
+
+  useEffect(() => {
+    if (!activeVideo) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveVideo(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [activeVideo]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -191,20 +202,38 @@ export default function Work(_props: WorkProps) {
                     {proj.stack}
                   </p>
 
-                  <a
-                    href={proj.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-semibold transition-all duration-200 hover:scale-[1.03] ${
-                      proj.ctaType === 'github'
-                        ? 'border border-white/20 bg-white/[0.06] text-white hover:border-[#ff4d00]/60 hover:bg-white/10'
-                        : 'bg-[#ff4d00] text-white shadow-[0_0_24px_rgba(255,77,0,0.45)] hover:bg-[#ff6a1a]'
-                    }`}
-                  >
-                    {proj.ctaType === 'github' && <Github className="h-3.5 w-3.5" />}
-                    {proj.ctaLabel}
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+                  <div className="flex flex-wrap items-center gap-3">
+                    {proj.demoVideoUrl && (
+                      <button
+                        type="button"
+                        onClick={() =>
+                          setActiveVideo({
+                            title: `${proj.title} — Full Walkthrough Demo (1:27)`,
+                            url: proj.demoVideoUrl!,
+                          })
+                        }
+                        className="inline-flex items-center gap-2 rounded-full bg-[#ff4d00] px-5 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_0_24px_rgba(255,77,0,0.45)] transition-all duration-200 hover:scale-[1.03] hover:bg-[#ff6a1a]"
+                      >
+                        <Play className="h-3.5 w-3.5 fill-current" />
+                        {proj.demoVideoLabel || 'Watch Demo'}
+                      </button>
+                    )}
+
+                    <a
+                      href={proj.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-semibold transition-all duration-200 hover:scale-[1.03] ${
+                        proj.ctaType === 'github'
+                          ? 'border border-white/20 bg-white/[0.06] text-white hover:border-[#ff4d00]/60 hover:bg-white/10'
+                          : 'bg-[#ff4d00] text-white shadow-[0_0_24px_rgba(255,77,0,0.45)] hover:bg-[#ff6a1a]'
+                      }`}
+                    >
+                      {proj.ctaType === 'github' && <Github className="h-3.5 w-3.5" />}
+                      {proj.ctaLabel}
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
                 </div>
               </div>
             </div>
@@ -357,25 +386,84 @@ export default function Work(_props: WorkProps) {
                   {proj.stack}
                 </p>
 
-                <a
-                  href={proj.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-semibold transition-transform active:scale-95 ${
-                    proj.ctaType === 'github'
-                      ? 'border border-white/20 bg-white/[0.06] text-white'
-                      : 'bg-[#ff4d00] text-white shadow-[0_0_20px_rgba(255,77,0,0.45)]'
-                  }`}
-                >
-                  {proj.ctaType === 'github' && <Github className="h-3.5 w-3.5" />}
-                  {proj.ctaLabel}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </a>
+                <div className="flex flex-wrap items-center gap-3">
+                  {proj.demoVideoUrl && (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setActiveVideo({
+                          title: `${proj.title} — Full Walkthrough Demo (1:27)`,
+                          url: proj.demoVideoUrl!,
+                        })
+                      }
+                      className="inline-flex items-center gap-2 rounded-full bg-[#ff4d00] px-5 py-2.5 text-[12.5px] font-semibold text-white shadow-[0_0_20px_rgba(255,77,0,0.45)] transition-transform active:scale-95"
+                    >
+                      <Play className="h-3.5 w-3.5 fill-current" />
+                      {proj.demoVideoLabel || 'Watch Demo'}
+                    </button>
+                  )}
+
+                  <a
+                    href={proj.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-[12.5px] font-semibold transition-transform active:scale-95 ${
+                      proj.ctaType === 'github'
+                        ? 'border border-white/20 bg-white/[0.06] text-white'
+                        : 'bg-[#ff4d00] text-white shadow-[0_0_20px_rgba(255,77,0,0.45)]'
+                    }`}
+                  >
+                    {proj.ctaType === 'github' && <Github className="h-3.5 w-3.5" />}
+                    {proj.ctaLabel}
+                    <ArrowUpRight className="h-3.5 w-3.5" />
+                  </a>
+                </div>
               </article>
             ))}
           </div>
         </div>
       </section>
+
+      {activeVideo &&
+        createPortal(
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label={activeVideo.title}
+            onClick={() => setActiveVideo(null)}
+            className="fixed inset-0 z-[300] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          >
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-[1040px] rounded-2xl border border-white/15 bg-[#0f0d0c] p-4 shadow-[0_32px_90px_rgba(0,0,0,0.9)] sm:p-5"
+            >
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <p className="font-mono-label text-[11px] uppercase tracking-[0.16em] text-[#ff6a1a] sm:text-[12px]">
+                  {activeVideo.title}
+                </p>
+                <button
+                  type="button"
+                  onClick={() => setActiveVideo(null)}
+                  aria-label="Close video modal"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-white transition-colors hover:bg-[#ff4d00]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <video
+                src={activeVideo.url}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[78vh] w-full rounded-xl bg-black"
+              />
+              <p className="mt-3 text-[12px] leading-relaxed text-[#a8a19c]">
+                Tested live across 12 Docker containers (Login &amp; Dashboard, Chat, Document Reader Worker, Quiz &amp; Grading, STT/TTS Kafka Queueing, Docker &amp; Kafka Logs).
+              </p>
+            </div>
+          </div>,
+          document.body
+        )}
     </div>
   );
 }

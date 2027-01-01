@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ChevronLeft, ChevronRight, Lock, ShieldCheck, Terminal } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Lock, Terminal } from 'lucide-react';
 import type { MockupType } from '../data/portfolio';
 
 const XUANHAI_SLIDES = [
@@ -11,14 +11,25 @@ const XUANHAI_SLIDES = [
   { src: '/images/projects/xuanhai-6.jpg', label: 'Orders & Shipping' },
 ];
 
+const CLOUD_AI_SLIDES = [
+  { src: '/images/projects/cloud-ai-1.jpg', label: 'Unified Microservices Dashboard' },
+  { src: '/images/projects/cloud-ai-2.jpg', label: '12 Healthy Docker Containers' },
+  { src: '/images/projects/cloud-ai-3.jpg', label: 'Apache Kafka Event Logs' },
+  { src: '/images/projects/cloud-ai-4.jpg', label: 'Async Document Reader & Worker' },
+  { src: '/images/projects/cloud-ai-5.jpg', label: 'Quiz Generator & 100% Grading' },
+  { src: '/images/projects/cloud-ai-6.jpg', label: 'Real-Time Chat Microservice' },
+];
+
 function ShowcaseFrame({
   src,
   alt,
   overlay,
+  imgClassName = 'h-full w-full object-cover object-top',
 }: {
   src: string;
   alt: string;
   overlay?: React.ReactNode;
+  imgClassName?: string;
 }) {
   return (
     <div className="relative mx-auto w-full max-w-[660px] overflow-hidden rounded-2xl border border-white/12 bg-[#0e0c0b] shadow-[0_28px_80px_rgba(0,0,0,0.75)]">
@@ -34,11 +45,11 @@ function ShowcaseFrame({
         </span>
         <span className="w-8" />
       </div>
-      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0b0a09]">
+      <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0d1220]">
         <img
           src={src}
           alt={alt}
-          className="h-full w-full object-cover object-top"
+          className={imgClassName}
         />
         {overlay}
       </div>
@@ -167,46 +178,62 @@ function ReconMockup() {
 }
 
 function CloudAiMockup() {
+  const [idx, setIdx] = useState(0);
+  const current = CLOUD_AI_SLIDES[idx];
+
+  const prev = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx((i) => (i - 1 + CLOUD_AI_SLIDES.length) % CLOUD_AI_SLIDES.length);
+  };
+  const next = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIdx((i) => (i + 1) % CLOUD_AI_SLIDES.length);
+  };
+
   return (
-    <LaptopFrame>
-      <div className="flex h-full flex-col bg-[#0a0c10] p-2.5 text-white sm:p-4">
-        <div className="mb-2 flex items-center justify-between border-b border-white/10 pb-1.5 sm:mb-3 sm:pb-2">
-          <span className="flex items-center gap-1.5 text-[8px] font-bold text-amber-400 sm:gap-2 sm:text-[10px]">
-            <ShieldCheck className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            AWS SECURE AI ARCH
-          </span>
-          <span className="rounded bg-amber-500/15 px-1.5 py-0.5 text-[6px] font-semibold text-amber-300 sm:px-2 sm:text-[7.5px]">
-            KMS · WAF · VPC
-          </span>
-        </div>
-        <div className="grid grid-cols-4 gap-1.5 text-center text-[6px] sm:gap-2 sm:text-[8px]">
-          {['IAM', 'VPC', 'WAF', 'ELB'].map((box) => (
-            <div key={box} className="rounded-md border border-amber-500/25 bg-[#12161f] px-1 py-1.5 font-semibold text-amber-200 sm:rounded-lg sm:px-2 sm:py-2">
-              {box}
-            </div>
-          ))}
-        </div>
-        <div className="my-1.5 rounded-md border border-[#ff4d00]/40 bg-[#ff4d00]/10 py-1 text-center font-mono-label text-[6.5px] font-semibold text-[#ffb38a] sm:my-2.5 sm:rounded-lg sm:py-1.5 sm:text-[9px]">
-          Apache Kafka · 5 AI Microservices
-        </div>
-        <div className="grid flex-1 grid-cols-5 gap-1 sm:gap-1.5">
-          {['TTS', 'STT', 'Chat', 'Docs', 'Quiz'].map((svc) => (
-            <div
-              key={svc}
-              className="flex flex-col items-center justify-center rounded-md border border-white/10 bg-[#12161f] p-1 text-center sm:rounded-lg sm:p-2"
+    <div className="relative mx-auto w-full max-w-[660px]">
+      <ShowcaseFrame
+        src={current.src}
+        alt={`Cloud AI Microservices — ${current.label}`}
+        imgClassName="h-full w-full object-contain bg-[#0d1220]"
+        overlay={
+          <>
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous slide"
+              className="absolute left-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-colors hover:bg-[#ff4d00]"
             >
-              <span className="mb-1 h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] sm:mb-1.5 sm:h-2 sm:w-2" />
-              <span className="text-[6.5px] font-semibold text-white sm:text-[8px]">{svc}</span>
-              <span className="hidden text-[6.5px] text-slate-400 sm:block">Docker</span>
+              <ChevronLeft className="h-4 w-4" />
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next slide"
+              className="absolute right-3 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/65 text-white backdrop-blur-md transition-colors hover:bg-[#ff4d00]"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </button>
+            <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-black/75 px-3 py-1.5 backdrop-blur-md">
+              {CLOUD_AI_SLIDES.map((slide, sIdx) => (
+                <button
+                  key={slide.label}
+                  type="button"
+                  onClick={() => setIdx(sIdx)}
+                  aria-label={slide.label}
+                  className={`h-2 rounded-full transition-all ${
+                    sIdx === idx ? 'w-5 bg-[#ff4d00]' : 'w-2 bg-white/35 hover:bg-white/65'
+                  }`}
+                />
+              ))}
             </div>
-          ))}
-        </div>
-        <div className="mt-1.5 flex items-center justify-between font-mono-label text-[6px] text-slate-400 sm:mt-2.5 sm:text-[7.5px]">
-          <span>RDS · S3 · Lambda</span>
-          <span className="text-emerald-400">Vuln Scan: Passed</span>
-        </div>
-      </div>
-    </LaptopFrame>
+          </>
+        }
+      />
+      <p className="font-mono-label mt-2.5 text-center text-[10.5px] text-[#9f9893]">
+        Slide {idx + 1} / {CLOUD_AI_SLIDES.length} · <span className="text-white/85">{current.label}</span>
+      </p>
+    </div>
   );
 }
 

@@ -396,6 +396,8 @@ export interface ProjectItem {
   ctaLabel: string;
   ctaType: 'live' | 'github' | 'preview';
   url: string;
+  demoVideoUrl?: string;
+  demoVideoLabel?: string;
   mockup: MockupType;
   accentColor: string;
   badge?: string;
@@ -491,15 +493,19 @@ export const PROJECTS: ProjectItem[] = [
     index: '07',
     shortName: 'Cloud AI',
     title: 'CLOUD AI PLATFORM',
-    category: 'Cloud · AWS Microservices',
+    category: 'Event-Driven Microservices · Docker & Kafka',
     description:
-      'Secure multi-service cloud learning platform built on AWS (IAM, VPC, EC2, S3, RDS, Lambda, ELB) with KMS encryption, WAF, and Apache Kafka orchestrating 5 AI microservices.',
-    stack: 'AWS · Apache Kafka · Docker · WAF · KMS · Microservices',
+      'Event-driven cloud learning platform running 12 Docker containers orchestrated with Apache Kafka & Zookeeper — unifying 5 decoupled microservices (AI Chat, Async Document Reader & Worker, Quiz Generator, plus queued STT & TTS pipelines) with Kong API Gateway, PostgreSQL, Redis, AWS S3/WAF/KMS architecture, and Prometheus/Grafana observability.',
+    stack:
+      'Microservices · Docker Compose · Apache Kafka · Kong · PostgreSQL · Redis · Prometheus · Grafana · AWS',
     ctaLabel: 'View on GitHub',
     ctaType: 'github',
     url: 'https://github.com/AbdulRhman-s3udiDv/Cloud_Project',
+    demoVideoUrl: '/videos/cloud-ai-demo.mp4',
+    demoVideoLabel: 'Watch Full Demo (1:27)',
     mockup: 'cloud-ai',
     accentColor: '#f59e0b',
+    badge: '12 Containers · Video Demo',
   },
   {
     index: '08',
